@@ -111,6 +111,10 @@ hud.onMirrorClick(() => flow.onP());
 
 const ENGINE_LABEL = { openai: 'voice: GPT', static: 'voice: GPT (cached)', webspeech: 'voice: browser' };
 onEngineChange((e) => hud.setVoiceInfo(ENGINE_LABEL[e] || ''));
+// The fps and voice labels are for development only; hide them in the public build.
+if (!import.meta.env.DEV) {
+  for (const id of ['fps', 'voice-info']) document.getElementById(id)?.style.setProperty('display', 'none');
+}
 
 // --- boot ---------------------------------------------------------------------
 hud.setLoadProgress(1);

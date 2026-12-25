@@ -2,12 +2,12 @@ import * as THREE from 'three';
 
 export function createScene(container) {
   if (!container) {
-    throw new Error('Missing #app. Open http://localhost:5173/ in Chrome — do not open index.html as a file.');
+    throw new Error('The page did not load fully. Please reload it in Chrome or Safari on a computer.');
   }
   const probe = document.createElement('canvas');
   const gl = probe.getContext('webgl2') || probe.getContext('webgl');
   if (!gl) {
-    throw new Error('WebGL is blocked here. Open http://localhost:5173/ in Chrome or Safari.');
+    throw new Error('This browser cannot show 3D. Please open this page in Chrome or Safari on a computer.');
   }
 
   const scene = new THREE.Scene();

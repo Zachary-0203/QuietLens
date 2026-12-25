@@ -1,6 +1,10 @@
+<img src="public/icon/icon-192.png" width="96" alt="QuietLens icon">
+
 # QuietLens
 
 **An emotion-responsive reading game for children aged 8 to 10.**
+
+![A child stands at the reading board while the word "BEWILDERED" blocks the way as a wall](docs/screenshot.png)
 
 A child reads a story aloud, one sentence at a time. When a word stops them, a mirror helps them name the feeling, and the game then teaches the sound and meaning of the word. The feelings the child names decide how hard the next sentence is.
 
