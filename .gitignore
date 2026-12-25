@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+e2e-shots
+.env
+.env.local
+_backup
+e2e-shots-before
+e2e-shots-clay
