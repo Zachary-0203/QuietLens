@@ -43,6 +43,7 @@ export function createIntro({ calm = false } = {}) {
   const show = (t) => {
     fill.style.width = `${t * 100}%`;
     label.textContent = `${Math.round(t * 100)}%`;
+    label.style.color = '';
   };
   /** Runs step(0…1) over ms; the climb also waits for its pictures to arrive. */
   const play = (ms, step, limit = () => 1) => new Promise((done) => {

@@ -1168,7 +1168,7 @@
           show('Could not start: ' + (reason && reason.message ? reason.message : String(reason)));
         });
         setTimeout(function () {
-          if (!window.__qlStarted) show('This is taking too long. Please reload the page in Chrome or Safari on a computer.');
+          if (!window.__qlStarted && label && label.textContent === '0%') show('This is taking too long. Please reload the page in Chrome or Safari on a computer.');
         }, 15000);
       })();
     </script>
