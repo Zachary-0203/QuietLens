@@ -278,7 +278,7 @@ export function createEmotionMirror(scene, homePosition, { nestScale = 0.22 } = 
   group.traverse((o) => {
     if (o.isMesh && o !== glass && o !== aoCap && o !== portalMask && o.name !== 'gem' && o.name !== 'contactShadow' && !wellFaces.includes(o) && !reflectionIds.has(o.id)) {
       o.castShadow = true;
-      o.receiveShadow = true;
+      o.receiveShadow = false;
     }
   });
 
@@ -372,7 +372,8 @@ export function createEmotionMirror(scene, homePosition, { nestScale = 0.22 } = 
     reflection.updateAnimation(dt, speed);
     const l = toLocal(avatar.root.position);
     const targetX = THREE.MathUtils.clamp(l.x * 0.55, -(W / 2 - 0.2), W / 2 - 0.2);
-    reflection.root.position.x += (targetX - reflection.root.position.x) * Math.min(1, 6 * dt);
+    if (summoned) reflection.root.position.x = 0;
+    else reflection.root.position.x += (targetX - reflection.root.position.x) * Math.min(1, 6 * dt);
     const localYaw = avatar.root.rotation.y - group.rotation.y;
     const mirroredYaw = Math.PI - localYaw;
     let d = mirroredYaw - reflection.root.rotation.y;

@@ -72,43 +72,39 @@
         text-shadow: none;
       }
 
-      /* ---------- loading ---------- */
+      /* ---------- opening (src/intro.js moves it) ---------- */
       #loading {
         position: fixed;
         inset: 0;
-        z-index: 40;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 20px;
-        background: linear-gradient(160deg, #ffe9c9, #ffd3b8);
-        transition: opacity 0.45s ease;
-      }
-      #loading.hidden { opacity: 0; pointer-events: none; }
-      #loading .logo {
-        font-family: var(--font-round);
-        font-size: 44px;
-        font-weight: 800;
-        color: var(--ink);
-      }
-      #loading .logo span { color: var(--coral-deep); }
-      #load-track {
-        width: 260px;
-        height: 14px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.7);
+        z-index: 60;
         overflow: hidden;
-        border: 2px solid rgba(74, 59, 82, 0.25);
+        color: #4a3b62;
+        font-family: var(--font-round);
       }
-      #load-fill {
-        height: 100%;
-        width: 0%;
-        border-radius: 999px;
-        background: linear-gradient(90deg, var(--coral), var(--teal));
-        transition: width 0.2s ease;
-      }
-      #load-label { font-size: 16px; color: var(--ink-soft); font-weight: 700; text-align: center; max-width: 420px; padding: 0 20px; }
+      #loading.leave { pointer-events: none; }
+      #loading.hidden { display: none; }
+      #load-bg { position: absolute; inset: 0; background: #efe3f8; transition: opacity 1.3s ease; }
+      #load-bg i { position: absolute; border-radius: 50%; filter: blur(9vmin); }
+      #load-bg i:nth-child(1) { width: 78vmin; height: 78vmin; left: -12vmin; top: -20vmin; background: #fbdcae; opacity: 0.7; animation: load-drift-a 13s ease-in-out infinite alternate; }
+      #load-bg i:nth-child(2) { width: 92vmin; height: 92vmin; right: -20vmin; top: -14vmin; background: #cdb6f5; animation: load-drift-b 15s ease-in-out infinite alternate; }
+      #load-bg i:nth-child(3) { width: 84vmin; height: 84vmin; right: -6vmin; bottom: -36vmin; background: #fad9ab; opacity: 0.66; animation: load-drift-a 16s ease-in-out infinite alternate-reverse; }
+      #load-bg i:nth-child(4) { width: 88vmin; height: 88vmin; left: -22vmin; bottom: -34vmin; background: #b99fec; opacity: 0.85; animation: load-drift-b 14s ease-in-out infinite alternate-reverse; }
+      #load-bg i:nth-child(5) { width: 80vmin; height: 80vmin; left: calc(50% - 40vmin); top: calc(46% - 40vmin); background: #fdf7ff; opacity: 0.92; }
+      #load-icon { position: absolute; left: calc(50% - 27vmin); top: calc(42% - 27vmin); width: 54vmin; height: 54vmin; filter: drop-shadow(0 2.2vmin 3vmin rgba(94, 62, 138, 0.26)); }
+      #load-icon img, #load-icon canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #load-icon img:not(:last-child) { display: none; } /* the canvas has taken over */
+      #load-bar { position: absolute; left: 50%; top: calc(42% + 33vmin); width: 40vmin; transform: translateX(-50%); transition: opacity 0.45s ease; }
+      #load-track { height: 1.9vmin; border-radius: 1vmin; background: rgba(126, 98, 176, 0.2); overflow: hidden; }
+      #load-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #f8b95f, #f2795a); }
+      #load-label { margin: 1.5vmin -20vmin 0; font-weight: 700; font-size: max(16px, 3vmin); line-height: 1.25; text-align: center; font-variant-numeric: tabular-nums; }
+      #loading.leave #load-bg, #loading.leave #load-bar { opacity: 0; }
+      @keyframes load-drift-a { to { transform: translate(9vmin, 6vmin) scale(1.08); } }
+      @keyframes load-drift-b { to { transform: translate(-8vmin, 7vmin) scale(1.06); } }
+      @media (prefers-reduced-motion: reduce) { #load-bg i { animation: none !important; } }
+      #title-logo { display: block; width: 148px; height: 148px; margin: -14px auto 2px; }
+      @media (max-height: 760px) { #title-logo { width: 104px; height: 104px; margin: -10px auto 0; } }
+      @media (max-height: 690px) { #title-logo { width: 60px; height: 60px; margin: -14px auto 0; } }
+      @media (max-height: 600px) { #title-logo { display: none; } }
 
       /* ---------- title / tutorial ---------- */
       #title-screen {
@@ -292,17 +288,17 @@
       }
       #mirror-btn.armed {
         color: var(--ink);
-        border-color: #fff;
+        border-color: #7cc4ec;
         background: linear-gradient(#fff6ea, #fbeeda);
-        box-shadow: 0 0 0 0 rgba(255, 138, 112, 0.55);
+        box-shadow: 0 0 0 0 rgba(124, 196, 236, 0.75);
         animation: mirror-pulse 1.6s ease-in-out infinite;
       }
-      #mirror-btn.armed .mb-icon { background: rgba(148, 116, 190, 0.24); }
+      #mirror-btn.armed .mb-icon { background: #cde2e7; }
       #mirror-btn.armed .mb-icon svg { opacity: 1; }
-      #mirror-btn.armed kbd { color: #fff; border-color: #ffd9cc; background: var(--coral); }
+      #mirror-btn.armed kbd { color: var(--ink); border-color: var(--ink); background: #fff; }
       @keyframes mirror-pulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(255, 138, 112, 0.55); transform: scale(1); }
-        50% { box-shadow: 0 0 0 12px rgba(255, 138, 112, 0); transform: scale(1.04); }
+        0%, 100% { box-shadow: 0 0 0 0 rgba(124, 196, 236, 0.75); transform: scale(1); }
+        50% { box-shadow: 0 0 0 12px rgba(124, 196, 236, 0); transform: scale(1.04); }
       }
       #mirror-btn:hover { color: var(--ink); border-color: rgba(74, 59, 82, 0.6); }
 
@@ -925,7 +921,7 @@
       #listen-pill.live .lp-mic { animation: mic-pulse 1.2s ease-in-out infinite; }
       #listen-pill.demo .lp-mic { background: var(--lavender); }
       @keyframes mic-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 138, 112, 0.6); } 50% { box-shadow: 0 0 0 9px rgba(255, 138, 112, 0); } }
-      #lp-heard { color: var(--ink-soft); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 520px; }
+      #lp-heard { color: var(--ink-soft); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: min(880px, 66vw); }
 
       /* ---------- choice card (check-in / again / practise) ---------- */
       #choice-card {
@@ -1040,13 +1036,17 @@
     <div id="app"></div>
 
     <div id="loading">
-      <div class="logo">Quiet<span>Lens</span></div>
-      <div id="load-track"><div id="load-fill"></div></div>
-      <div id="load-label">getting the classroom ready…</div>
+      <div id="load-bg"><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="load-icon"><img src="/intro/000.webp" alt="" /></div>
+      <div id="load-bar">
+        <div id="load-track"><div id="load-fill"></div></div>
+        <div id="load-label">0%</div>
+      </div>
     </div>
 
     <div id="title-screen" class="hidden">
       <div id="title-card">
+        <img id="title-logo" src="/intro/105.webp" alt="" />
         <h1>Quiet<span>Lens</span></h1>
         <p id="title-goal">
           Push the reading forward, one sentence at a time.<br />
@@ -1154,7 +1154,6 @@
     <script>
       (function () {
         const label = document.getElementById('load-label');
-        const fill = document.getElementById('load-fill');
         function show(msg) {
           if (label) {
             label.textContent = msg;
@@ -1169,19 +1168,14 @@
           show('Could not start: ' + (reason && reason.message ? reason.message : String(reason)));
         });
         setTimeout(function () {
-          if (fill && fill.style.width === '0%' || (fill && !fill.style.width)) {
-            if (label && label.textContent.indexOf('getting the classroom') !== -1) {
-              show('This is taking too long. Please reload the page in Chrome or Safari on a computer.');
-            }
-          }
-        }, 3500);
+          if (!window.__qlStarted) show('This is taking too long. Please reload the page in Chrome or Safari on a computer.');
+        }, 15000);
       })();
     </script>
     <script type="module">
-      document.getElementById('load-fill').style.width = '6%';
-      document.getElementById('load-label').textContent = 'starting classroom…';
       try {
         await import('/src/main.js');
+        window.__qlStarted = true;
       } catch (err) {
         const label = document.getElementById('load-label');
         label.textContent = 'Could not start: ' + (err && err.message ? err.message : String(err));

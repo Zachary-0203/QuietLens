@@ -80,7 +80,6 @@ function makeCloud() {
     return Math.max(d, -(y + 0.17)); // flat underside
   }, { min: [-0.5, -0.24, -0.32], max: [0.5, 0.38, 0.32], cell: 0.026, ao: 0.7 });
   const puff = new THREE.Mesh(geo, mat);
-  puff.userData.noAO = true;
   g.add(puff);
   g.scale.setScalar(0.85);
   // A few slow drops — a rainy mood, not a storm.
@@ -189,7 +188,7 @@ export function createEnvironment(scene, { school, avatar, laneStartZ = 3, pushS
   function setCloud(on) {
     cloudOn = on;
     if (on) cloud.group.visible = true;
-    gsap.to(cloud.mat, { opacity: on ? 0.96 : 0, duration: 1.4, onComplete: () => { if (!cloudOn) cloud.group.visible = false; } });
+    gsap.to(cloud.mat, { opacity: on ? 1 : 0, duration: 1.4, onComplete: () => { if (!cloudOn) cloud.group.visible = false; } });
     gsap.to(cloud.dropMat, { opacity: on ? 0.7 : 0, duration: 1.4 });
   }
 

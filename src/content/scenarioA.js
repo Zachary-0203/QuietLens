@@ -134,7 +134,7 @@ export const scenarioA = {
   },
 
   copy: {
-    titleGoal: 'Push the story forward, one sentence at a time.<br />Listen, then read it out loud. If a word stops you, the mirror is nearby.',
+    titleGoal: 'Push the story forward, one sentence at a time.<br />Listen, then read it out loud.<br />If a word stops you, the mirror is nearby.',
     shelfTitle: 'Pick a story to read',
     shelfLocked: 'This one is still being written — try another.',
     walkObjective: 'Walk to the reading board',

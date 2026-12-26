@@ -1,4 +1,5 @@
 import { spokenChunks, ttsKey, TTS } from './speechText.js';
+import wordTiming from './content/wordTiming.json'; // when each word starts, as a share of the clip (scripts/align_words.py)
 
 /**
  * Soft soundscape + speech.
@@ -370,9 +371,10 @@ export async function speakText(text, { voice = 'teacher', onWord } = {}) {
         rate,
         // Weight by letters so long words hold the highlight longer.
         onProgress: (f) => {
-          const at = f * acc * 0.98;
+          const T = wordTiming[ttsKey(voice, ch.text)];
+          const at = T ? f + 0.012 : f * acc * 0.98;
           let idx = 0;
-          for (let k = 0; k < starts.length; k++) if (starts[k] <= at) idx = k;
+          for (let k = 0; k < starts.length; k++) if ((T ? T[k] : starts[k]) <= at) idx = k;
           emit(idx);
         },
       });

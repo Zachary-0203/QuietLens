@@ -12,6 +12,7 @@ import { createMirrorUI } from './mirrorUI.js';
 import { createEnvironment } from './environment.js';
 import { createRewardGlow } from './rewardGlow.js';
 import { createFlow } from './flow.js';
+import { createIntro } from './intro.js';
 import { loadScenario } from './content/index.js';
 import { sfx, onEngineChange } from './audio.js';
 import { micSupported } from './speech.js';
@@ -39,18 +40,18 @@ const params = new URLSearchParams(window.location.search);
 // already loaded, so ask for the board weight now, long before the first sentence.
 document.fonts?.load('800 144px "Baloo 2"');
 document.fonts?.load('700 40px "Baloo 2"');
+const calm = CONFIG.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const intro = params.get('intro') === '0' ? null : createIntro({ calm });
 const scenario = loadScenario();
 const hud = createHUD();
 hud.setTitleGoal(scenario.copy.titleGoal);
 hud.setMicOption({ supported: micSupported(), checked: params.get('mic') !== '0' });
-hud.setLoadProgress(0.1);
 
 // --- world -------------------------------------------------------------------
 let scene, camera, renderer, school;
 try {
   ({ scene, camera, renderer } = createScene(document.getElementById('app')));
   school = createSchool(scene);
-  hud.setLoadProgress(0.35);
 } catch (err) {
   showBootError(err);
   throw err;
@@ -73,13 +74,11 @@ try {
     pushStep: Math.min(CONFIG.pushStep, CONFIG.laneLength / scenario.story.length),
     ahead: CONFIG.lensAhead,
   });
-  hud.setLoadProgress(0.55);
 
   const nest = lane.getMirrorNest();
   mirror = createEmotionMirror(scene, new THREE.Vector3(nest.x, nest.y, nest.z), { nestScale: nest.scale });
   mirror.setHome(nest);
   controls.addCollider(mirror.collider);
-  hud.setLoadProgress(0.75);
 
   reward = createRewardGlow(scene);
 
@@ -97,14 +96,14 @@ try {
   mirrorUI = createMirrorUI({ onCapture: (on) => controls.setInputCaptured(on), sfx });
 
   flow = createFlow({ camera, avatar, controls, mirror, lane, reward, hud, mirrorUI, school, scenario, postfx, env });
-  hud.setLoadProgress(0.95);
 } catch (err) {
   showBootError(err);
   throw err;
 }
 
 // --- input routing -------------------------------------------------------------
-controls.onEPressed(() => flow.onE());
+let opening = true; // a press during the opening goes to the title page, not into the game
+controls.onEPressed(() => (opening ? intro?.skip() : flow.onE()));
 controls.onPPressed(() => flow.onP());
 controls.onPush(() => flow.onPushKey());
 hud.onMirrorClick(() => flow.onP());
@@ -117,13 +116,14 @@ if (!import.meta.env.DEV) {
 }
 
 // --- boot ---------------------------------------------------------------------
-hud.setLoadProgress(1);
-setTimeout(() => {
-  hud.hideLoading();
-  // If E was pressed before this timer fired (slow load, background tab), the game has
-  // already left the title: showing the card now would leave it stuck over the classroom.
-  if (flow.stage === flow.STAGE.TITLE) hud.showTitle();
-}, 450);
+const showTitle = () => hud.showTitle();
+if (intro) {
+  intro.play(showTitle).then(() => { opening = false; });
+} else {
+  document.getElementById('loading').classList.add('hidden');
+  opening = false;
+  showTitle();
+}
 
 if (import.meta.env.DEV) {
   window.__QL_DEBUG__ = {

@@ -12,7 +12,7 @@
 import puppeteer from 'puppeteer-core';
 import { mkdirSync, rmSync } from 'node:fs';
 
-const PAGE_URL = process.env.QL_URL || 'http://localhost:5173/?mic=0&tts=fast';
+const PAGE_URL = process.env.QL_URL || 'http://localhost:5173/?mic=0&tts=fast&intro=0';
 const SHOTS = new URL('../e2e-shots/', import.meta.url).pathname;
 rmSync(SHOTS, { recursive: true, force: true });
 mkdirSync(SHOTS, { recursive: true });

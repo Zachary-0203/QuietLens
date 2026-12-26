@@ -641,6 +641,10 @@ export function createFlow({ camera, avatar, controls, mirror, lane, reward, hud
   }
 
   /** "Practise more" until the child says they feel more confident. */
+  async function fadeBoard(opacity, duration) {
+    lane.active?.words.forEach((w) => gsap.to(w.sprite.material, { opacity, duration, overwrite: true }));
+    await wait(duration * 1000);
+  }
   async function practiceLoop(entry, idx, lex, rec) {
     stage = STAGE.PRACTICE;
     hud.hideReadCaption();
@@ -650,8 +654,13 @@ export function createFlow({ camera, avatar, controls, mirror, lane, reward, hud
       if (c === 'move') break;
       const pe = lane.prepare(lex.practice[n % lex.practice.length]);
       n++;
+      await fadeBoard(0, 0.45);
       lane.showOnBoard(pe);
+      fadeBoard(1, 0.6);
       const ti = pe.words.findIndex((w) => w.bareWord === lex.word);
+      hud.showReadCaption(pe.tokens, { targetIndex: ti });
+      hud.settleReadCaption();
+      await wait(2000);
       hud.showReadCaption(pe.tokens, { targetIndex: ti });
       await lane.readSentence(pe, { onWord: (w) => hud.litReadWord(w) });
       hud.settleReadCaption();
@@ -665,11 +674,12 @@ export function createFlow({ camera, avatar, controls, mirror, lane, reward, hud
         lightGlow();
         sfx.bloom();
       }
-      await wait(700);
+      await wait(2900);
       hud.hideReadCaption();
     }
     rec.practiced = n;
     env.encourage();
+    if (n) { await fadeBoard(0, 0.45); return; }
     lane.showOnBoard(entry, { opacity: 1 });
     lane.markWord(entry, idx, 'done');
     hud.showReadCaption(entry.tokens, { targetIndex: idx, done: true });

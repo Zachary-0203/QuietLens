@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { CONFIG } from './config.js';
+import { shiftLens } from './lensShift.js';
 
 /**
  * Keyboard-only avatar controls + locked-angle cinematic camera.
@@ -50,6 +51,7 @@ export function createControls(camera, avatarRoot, bounds, roomSize) {
   const euler = new THREE.Euler(0, 0, 0, 'YXZ');
   const lockedQuat = new THREE.Quaternion();
   const lookDir = new THREE.Vector3();
+  const slideLens = shiftLens(camera);
   const focusSmoothed = new THREE.Vector3(midX, CONFIG.camLookHeight, midZ);
   const destFocus = new THREE.Vector3();
   const destPos = new THREE.Vector3();
@@ -127,8 +129,10 @@ export function createControls(camera, avatarRoot, bounds, roomSize) {
   function applyLockedAim() {
     euler.set(CONFIG.camPitch, CONFIG.camYaw, 0, 'YXZ');
     lockedQuat.setFromEuler(euler);
-    camera.quaternion.copy(lockedQuat);
     lookDir.set(0, 0, -1).applyQuaternion(lockedQuat);
+    euler.set(0, CONFIG.camYaw, 0, 'YXZ');
+    lockedQuat.setFromEuler(euler);
+    camera.quaternion.copy(lockedQuat);
   }
 
   function poseFor(avatarPos) {
@@ -243,6 +247,7 @@ export function createControls(camera, avatarRoot, bounds, roomSize) {
     killCamTween();
     const dur = CONFIG.reducedMotion ? Math.min(duration, 0.35) : duration;
     const look = lookAt.clone();
+    slideLens(0, dur);
     camera.up.set(0, 1, 0);
     return new Promise((resolve) => {
       camTween = gsap.to(camera.position, {
@@ -276,14 +281,15 @@ export function createControls(camera, avatarRoot, bounds, roomSize) {
     const fromQ = camera.quaternion.clone();
     const toQ = lockedQuat.clone();
     const proxy = { t: 0 };
+    slideLens(1, dur);
     return new Promise((resolve) => {
       camTween = gsap.to(proxy, {
         t: 1,
         duration: dur,
         ease: 'power2.inOut',
         onUpdate: () => {
-          camera.position.lerpVectors(fromP, toP, proxy.t);
-          camera.quaternion.slerpQuaternions(fromQ, toQ, proxy.t);
+          camera.position.lerpVectors(fromP, toP, Math.min(1, proxy.t * 1.45));
+          camera.quaternion.slerpQuaternions(fromQ, toQ, THREE.MathUtils.smoothstep(proxy.t, 0.5, 1));
         },
         onComplete: () => {
           camTween = null;

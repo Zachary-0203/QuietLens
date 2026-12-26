@@ -10,8 +10,6 @@ import { faceSVG } from './faceIcons.js';
 export function createHUD() {
   const el = (id) => document.getElementById(id);
 
-  const loading = el('loading');
-  const loadFill = el('load-fill');
   const titleScreen = el('title-screen');
   const titleGoal = el('title-goal');
   const ePrompt = el('e-prompt');
@@ -68,16 +66,9 @@ export function createHUD() {
   const isConfirm = (e) => e.code === 'Enter' || e.code === 'KeyE' || e.code === 'Space' || e.code === 'NumpadEnter';
 
   let compareKeys = null;
+  let clearTimer = 0;
   return {
     setCaptureHandler(fn) { capture = fn; },
-
-    // --- loading -------------------------------------------------------------
-    setLoadProgress(p) {
-      if (loadFill) loadFill.style.width = `${Math.round(p * 100)}%`;
-    },
-    hideLoading() {
-      loading.classList.add('hidden');
-    },
 
     // --- title ---------------------------------------------------------------
     setTitleGoal(html) { if (html) titleGoal.innerHTML = html; },
@@ -175,6 +166,7 @@ export function createHUD() {
 
     // --- reading caption (mirrors the 3D board, word by word) -------------------
     showReadCaption(tokens, { targetIndex = -1, done = false } = {}) {
+      clearTimeout(clearTimer);
       readCaption.innerHTML = '';
       readWords = tokens.map((t, i) => {
         const span = document.createElement('span');
@@ -216,7 +208,8 @@ export function createHUD() {
     },
     hideReadCaption() {
       readCaption.classList.remove('visible', 'pickable');
-      readCaption.innerHTML = '';
+      clearTimeout(clearTimer);
+      clearTimer = setTimeout(() => { readCaption.innerHTML = ''; }, 900);
       readWords = [];
       onReadPick = null;
       caption.classList.remove('raised');
