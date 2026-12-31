@@ -48,5 +48,5 @@ Three.js, GSAP, Vite, and the Web Speech API. The voice clips were generated wit
 
 ## Credits
 
-Individual work by Zachary Ding, July – December 2026.
+Individual work by Zecheng (Zachary) Ding, July – December 2026.
 Research, game design, and prototyping.
